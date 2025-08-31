@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Pathology - Advanced Diagnostic Center</title>
+    <meta name="description" content="Advanced diagnostic center offering accurate pathology and imaging services with expert pathologists and modern equipment.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0d47a1;
+            --secondary-color: #1e88e5;
+            --accent-color: #ff5722;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --white: #fff;
+            --dark-bg: #333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--white);
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: var(--primary-color);
+            padding: 10px 0;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .hero {
+            background: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+            max-width: 800px;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            border: 2px solid transparent;
+        }
+        
+        .cta-button:hover {
+            background: #e64a19;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            border-color: var(--white);
+            margin-left: 15px;
+        }
+        
+        .cta-button.secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .why-us {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 10px;
+            background: #f5f5f5;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .services {
+            padding: 80px 0;
+            background: #f5f5f5;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .service-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .service-content ul {
+            list-style-position: inside;
+            margin-top: 10px;
+        }
+        
+        .service-content li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .registration {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--light-bg);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.2);
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .radio-group, .checkbox-container {
+            margin-top: 10px;
+        }
+        
+        .checkbox-group, .radio-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .checkbox-group input, .radio-option input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .submit-btn {
+            background: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .submit-btn:hover {
+            background: var(--primary-color);
+        }
+        
+        .testimonials {
+            padding: 80px 0;
+            background: #f5f5f5;
+            text-align: center;
+        }
+        
+        .testimonial-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 30px;
+            padding: 20px 0;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .testimonial-card {
+            min-width: 300px;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            scroll-snap-align: start;
+        }
+        
+        .testimonial-card i {
+            color: var(--accent-color);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-card .author {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .contact {
+            padding: 80px 0;
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .contact-card i {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+        
+        .contact-card h3 {
+            margin-bottom: 15px;
+        }
+        
+        .map-container {
+            margin-top: 40px;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        footer {
+            background: var(--dark-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            margin-bottom: 20px;
+        }
+        
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            margin: 20px auto;
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--accent-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .success-message {
+            display: none;
+            background: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .error-message {
+            display: none;
+            background: #f44336;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .cta-buttons {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button.secondary {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+            }
+            
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .service-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>Image Pathology and Image Ultrasound</h1>
+            <p>Advanced Diagnostic Center - Precision in Every Report</p>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#why-us">Why Choose Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#registration">Appointments</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Your Trusted Diagnostic Partner</h2>
+            <p>Accurate results. Advanced technology. Compassionate care. Serving the community with excellence in diagnostic services since 2019.</p>
+            <div class="cta-buttons">
+                <a href="#registration" class="cta-button">Book an Appointment</a>
+                <a href="#services" class="cta-button secondary">Our Services</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Why Choose Us -->
+    <section class="why-us" id="why-us">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-flask"></i>
+                    <h3>Accurate & Fast Reports</h3>
+                    <p>State-of-the-art equipment ensures precise results delivered quickly, with most reports available within 24 hours.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-microscope"></i>
+                    <h3>Modern Equipment</h3>
+                    <p>We use the latest diagnostic technology including automated analyzers and digital imaging systems for reliable testing.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Expert Pathologists</h3>
+                    <p>Our team consists of highly qualified and experienced professionals with specialized training in various diagnostic fields.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-home"></i>
+                    <h3>Home Collection</h3>
+                    <p>Convenient sample collection from your home or office with trained phlebotomists and proper sample transportation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="service-content">
+                        <h3>Blood Tests</h3>
+                        <ul>
+                            <li>Complete Blood Count (CBC) with ESR</li>
+                            <li>Lipid Profile (Cholesterol Tests)</li>
+                            <li>Liver Function Test (LFT)</li>
+                            <li>Kidney Function Test (KFT)</li>
+                            <li>Thyroid Profile (T3, T4, TSH)</li>
+                            <li>Diabetes Screening (HbA1c, Glucose)</li>
+                            <li>Vitamin Deficiency Tests</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1579684453423-f84349ef60b0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="service-content">
+                        <h3>Imaging Services</h3>
+                        <ul>
+                            <li>Digital X-Ray (All Body Parts)</li>
+                            <li>Ultrasound & color Doppler (Abdomen, Pelvis, OBG)</li>
+                            <li>ECG & Echo (Cardiac Tests)</li>
+                            <li>Mammography</li>
+                            <li>Bone Densitometry (DEXA Scan)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="service-content">
+                        <h3>Pathology Tests</h3>
+                        <ul>
+                            <li>Biopsy & Histopathology</li>
+                            <li>Cytology Tests (FNAC, Pap Smear)</li>
+                            <li>Urine & Stool Analysis</li>
+                            <li>Hormonal Tests (All Types)</li>
+                            <li>Cancer Markers (PSA, CA-125, etc.)</li>
+                            <li>Infectious Disease Testing</li>
+                            <li>Genetic Testing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Patient Testimonials</h2>
+            <div class="testimonial-container">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"The staff at Image Pathology was extremely professional and caring. My test results were delivered faster than expected and were very detailed. Highly recommended!"</p>
+                    <div class="author">-Dr. Afreen Fatima</div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"I needed urgent blood tests and they accommodated me immediately. The home collection service is a lifesaver for elderly patients like me. Very satisfied with their service."</p>
+                    <div class="author">-Dr. R. P. Shukla</div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"As a physician, I trust Image Pathology for accurate diagnostic reports. Their advanced equipment and expert pathologists make them my first choice for patient referrals."</p>
+                    <div class="author">- Dr. Pankaj Upadhaya</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Registration Form -->
+    <section class="registration" id="registration">
+        <div class="container">
+           <h2 class="section-title">Book an Appointment</h2>
+<h3>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSeFkryddmmJcNN2NNMiZ3POwDsCbEWz0yU-FxjxZFhlZk0DXw/viewform?usp=dialog" target="_blank">
+    Click Here
+  </a>
+</h3>
+
+            <!-- <div class="form-container">
+                <div id="success-message" class="success-message"></div>
+                <div id="error-message" class="error-message"></div>
+                <div id="spinner" class="spinner"></div>
+                <form id="appointment-form">
+                    <div class="form-group">
+                        <label for="name">Full Name*</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Age*</label>
+                        <input type="number" id="age" name="age" required min="1" max="120" placeholder="Your age">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Gender*</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="male" name="gender" value="male" checked>
+                                <label for="male">Male</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="female" name="gender" value="female">
+                                <label for="female">Female</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="other" name="gender" value="other">
+                                <label for="other">Other</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="Phone">Contact Number*</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="10-digit mobile number" pattern="[0-9]{10}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="Email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Your email address">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tests/Services Required*</label>
+                        <div class="checkbox-container">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="blood-test" name="services[]" value="blood-test">
+                                <label for="blood-test">Blood Test</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="imaging" name="services[]" value="imaging">
+                                <label for="imaging">Imaging (X-Ray/Ultrasound/MRI)</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="pathology" name="services[]" value="pathology">
+                                <label for="pathology">Pathology Test</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="other-test" name="services[]" value="other">
+                                <label for="other-test">Other: <input type="text" name="other-test-details" placeholder="Specify test"></label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Preferred Date*</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="time">Preferred Time*</label>
+                        <input type="time" id="time" name="time" required min="08:00" max="20:00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Home Collection Required?*</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="home-yes" name="home-collection" value="yes">
+                                <label for="home-yes">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="home-no" name="home-collection" value="no" checked>
+                                <label for="home-no">No</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address for Home Collection</label>
+                        <textarea id="address" name="address" placeholder="Full address with landmark"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emergency">Emergency Contact</label>
+                        <input type="tel" id="emergency" name="emergency" placeholder="Emergency contact number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes">Additional Notes</label>
+                        <textarea id="notes" name="notes" placeholder="Any special requirements or notes"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Submit Appointment Request</button>
+                </form>
+            </div> -->
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Call Us</h3>
+                    <p><a href="tel:+916393479515" style="color:white;text-decoration:none;">+91 6393479515</a></p>
+                    <p><a href="tel:+917275238804" style="color:white;text-decoration:none;">+91 7275238804</a></p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Us</h3>
+                    <p><a href="mailto:imagepathology46@gmail.com" style="color:white;text-decoration:none;">imagepathology46@gmail.com</a></p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Visit Us</h3>
+                    <p>Sheesh Mahal colony Lakhimpur Road Naipalpur </p>
+                    <p>opposite HDFC BANK, PIN - 261001</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Working Hours</h3>
+                    <p>Mon-Sat: 8:00 AM - 8:00 PM</p>
+                    <p>Sun: 10:00 AM - 4:00 PM</p>
+                    <p>24/7 Emergency Services Available</p>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3536.831052631924!2d80.7026729749181!3d27.56775333163553!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399ed733a12f0c2d%3A0xf7a640598110555e!2sHealthAssure%20-%20Image%20Pathology%20-%20Sitapur%20-%20Affordable%20and%20quality%20treatment!5e0!3m2!1sen!2sin!4v1752401070528!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://wa.me/916393479515"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <p>&copy; <span id="current-year"></span> Image Pathology. All Rights Reserved.</p>
+                <p class="copyright">Accredited by NABL and CAP</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Set minimum date to today
+        document.getElementById('date').min = new Date().toISOString().split('T')[0];
+        
+        // Form submission handler
+        document.getElementById('appointment-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const form = e.target;
+            const spinner = document.getElementById('spinner');
+            const successMessage = document.getElementById('success-message');
+            const errorMessage = document.getElementById('error-message');
+            
+            // Reset messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            // Show loading spinner
+            spinner.style.display = 'block';
+            
+            try {
+                // Get form data
+                const formData = new FormData(form);
+                
+                // Use your Google Apps Script URL
+                const scriptUrl = 'https://script.google.com/macros/s/AKfycbyvVjDBr9B-xY__0bPSFjxDzR4O5tvCTW-qszT9LNbvEBsKFc5T3vUbE7Rxepq2syXk/exec';
+                
+                const response = await fetch(scriptUrl, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                
+                const data = await response.json();
+                
+                spinner.style.display = 'none';
+                if(data.result === 'success') {
+                    successMessage.textContent = 'Appointment booked successfully! We will contact you shortly.';
+                    successMessage.style.display = 'block';
+                    form.reset();
+                    successMessage.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    throw new Error(data.message || 'Unknown error occurred');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                spinner.style.display = 'none';
+                errorMessage.textContent = 'Error: ' + error.message;
+                errorMessage.style.display = 'block';
+                errorMessage.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+        
+        // Phone number validation
+        document.getElementById('phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '').substring(0, 10);
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
